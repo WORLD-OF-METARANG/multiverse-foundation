@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metarang-mflc"
+version = "0.2.0"
+description = "MFL (Multiverse Foundation Language) <1,000 LOC Micro-Compiler, Stateless Real-Time Presence Engine & 4-Tier Universal IoT Device Tool Synthesizer"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+authors = [
+  { name = "WORLD-OF-METARANG Contributors" }
+]
+dependencies = []
+
+[project.scripts]
+mflc = "mflc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
