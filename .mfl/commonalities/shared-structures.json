@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "repo_slug": "multiverse-foundation",
+  "science_branch": "ai-mcp-graph",
+  "generated_at": "2026-12-21T07:34:52Z",
+  "shared_ci_profile": "WORLD-OF-METARANG/ci-actions@v2",
+  "atomic_lock_peers": [
+    "task-hub",
+    "ci-actions",
+    "audit-engine"
+  ],
+  "shared_contract_refs": [
+    "bundle_sha256",
+    "chainId",
+    "contracts",
+    "network"
+  ],
+  "indexed_symbol_count": 0,
+  "sample_exported_symbols": [],
+  "manifest_sha256": "5950c1704a93c7dc9d45daeb43cf26cfa2b8cbf8c82520785ffb1be7428e4d21"
+}
