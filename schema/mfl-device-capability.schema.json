@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-of-metarang.org/schemas/mfl-device-capability.schema.json",
+  "title": "MFL 4-Tier IoT & Multiverse Device Capability Profile",
+  "description": "Hardware, memory, transport, and runtime capability profile used by mflc synthesize to emit zero-malloc C99, OpenWrt ring-buffer, Wasm/TS downgrade, or Unity 6 C#/MCP toolchains.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "tier", "target_family", "max_ram_kb", "transports", "output_language"],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "enum": [
+        "tier1-mcu-c99",
+        "tier2-gateway-edge",
+        "tier3-web-wasm-ts",
+        "tier4-spatial-unity-mcp"
+      ]
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "target_family": {
+      "type": "string",
+      "minLength": 2
+    },
+    "max_ram_kb": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "heap_allocation_allowed": {
+      "type": "boolean"
+    },
+    "offline_ring_buffer_frames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "transports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["UART", "CoAP", "MQTT-SN", "BLE", "TCP", "HTTP/1.1", "WebSocket", "HTTP/3", "QUIC", "JSON-RPC-MCP"]
+      }
+    },
+    "output_language": {
+      "type": "string",
+      "enum": ["C99", "C99+POSIX", "TypeScript/Wasm", "C#+MCP-JSON"]
+    }
+  }
+}

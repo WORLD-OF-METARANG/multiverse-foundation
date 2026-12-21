@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-of-metarang.org/schemas/mfl-manifest.schema.json",
+  "title": "MFL World & Presence Manifest IR",
+  "description": "Canonical Intermediate Representation (IR) for Multiverse Foundation Language (.mfl) worlds, physical laws, pluggable capabilities, cross-repo contracts, and live stateless presence signals.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mfl_version", "worlds", "signals", "ir_sha256"],
+  "properties": {
+    "mfl_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ir_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "worlds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "laws", "space", "plugins", "contracts", "devices"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]{0,63}$"
+          },
+          "laws": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "space": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asset_uri": { "type": "string" },
+              "spawn": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["module", "params"],
+              "properties": {
+                "module": { "type": "string" },
+                "params": { "type": "object" }
+              }
+            }
+          },
+          "contracts": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "devices": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op", "actor"],
+        "properties": {
+          "op": { "type": "string", "enum": ["enter", "pulse", "shift", "leave"] },
+          "actor": { "type": "string", "pattern": "^@[a-zA-Z0-9_.-]{1,64}$" },
+          "world": { "type": "string" },
+          "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "look": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "state": { "type": "string" }
+        }
+      }
+    }
+  }
+}

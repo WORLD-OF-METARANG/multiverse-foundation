@@ -1,0 +1,24 @@
+# Multiverse Foundation Language (MFL v0.2) — Canonical Seed World
+# Preserves hosseinqadiri/multiverse-foundation philosophy: Foundation > Persistence
+
+world zero_gravity_station {
+  law gravity(0, 0, 0) time(1.0) max_speed(50)
+  space "https://cdn.metarang.com/worlds/zero_gravity_station.glb" spawn(0, 2, 0)
+  use audio.spatial(radius: 30)
+  use telemetry.iot_bridge(interval_ms: 250)
+  contract "shared-contracts/presence/v1"
+  device "tier1-mcu-c99,tier2-gateway-edge,tier3-web-wasm-ts,tier4-spatial-unity-mcp"
+}
+
+world desert_planet_02 {
+  law gravity(0, -3.72, 0) time(1.0) max_speed(28)
+  space "https://cdn.metarang.com/worlds/desert_planet_02.glb" spawn(0, 0, 0)
+  use weather.dust_storm(intensity: 0.4)
+  contract "shared-contracts/presence/v1"
+  device "tier3-web-wasm-ts,tier4-spatial-unity-mcp"
+}
+
+!enter @citizen_2000001 -> zero_gravity_station at(0, 2, 0)
+!pulse @citizen_2000001 pos(4.2, 5.0, -1.8) look(0, 90, 0) state(floating)
+!shift @citizen_2000001 -> desert_planet_02 at(0, 0, 0)
+!leave @citizen_2000001
